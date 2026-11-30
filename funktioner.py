@@ -1,4 +1,5 @@
 import random as rand
+import time
 def skada(kraft, hälsa):
     kraft = kraft * 1.5
     kraft = kraft + rand.randint(-5, 5)
@@ -17,7 +18,7 @@ def halsa(hälsa):
     return hp
     
 def steg():
-    stegalternativ = rand.randint (1, 3)
+    stegalternativ = rand.randint(1, 3)
     return stegalternativ
 
 
@@ -27,3 +28,9 @@ def start_attack(medvetenhet):
         return True
     else:
         return False
+
+def print_slow(txt):
+    for x in txt:                     
+        print(x, end='', flush=True)  
+        time.sleep(0.0045)
+    print() 
