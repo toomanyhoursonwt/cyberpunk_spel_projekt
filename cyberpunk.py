@@ -170,6 +170,7 @@ while aventyr < 10:
                 print("")            
     if steg == STEG_KISTA:
         item = Item(listor_namn.item_name[rand.randrange(len(listor_namn.item_name))], rand.randint(0, 4), rand.randint(0,4), rand.randint(0,4), rand.randint(0,4))
+        listor_namn.item_name.remove(item.namn)
         karaktar_stats["kraft"] += item.kraft
         karaktar_stats["försvar"] += item.försvar
         karaktar_stats["hälsa"] += item.hälsa
