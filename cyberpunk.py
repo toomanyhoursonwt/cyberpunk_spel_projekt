@@ -34,6 +34,7 @@ print("""
 """)
 print("----------------------")
 
+funktioner.print_slow("Året är 7720 och ruinerna som en gång kallades USA styrs av megacorps och deras intressen...\nDu är en ensam nomad med ett mål...\n\nTa dig till Bright City, oavsett vad som krävs.")
 funktioner.print_slow("Vad är din karaktärs namn? ")
 namn_karaktar = input("")
 karaktar_stats = {
@@ -62,7 +63,7 @@ uppgradering = 0
 poang = 5
 while poang > 0:
     funktioner.print_slow(f"Du har {poang} poäng att dela ut till dina stats.")
-    funktioner.print_slow(f"Dina stats är {karaktar_stats}")
+    funktioner.print_slow(f"Dina stats är {karaktar_stats["kraft"]} kraft, {karaktar_stats["hälsa"]} hälsa, {karaktar_stats["medvetenhet"]} medvetenhet, {karaktar_stats["försvar"]} försvar ")
     try:
         funktioner.print_slow("Tryck [1] för att öka kraft    Tryck [2] för att öka hälsa    Tryck [3] för att öka medvetenhet   Tryck [4] för att öka försvar  ")
         uppgradering = int(input(""))
@@ -78,10 +79,13 @@ while poang > 0:
     elif uppgradering == 4:
         karaktar_stats["försvar"] += 1
     poang = poang - 1
+funktioner.print_slow(f"Dina stats är {karaktar_stats["kraft"]} kraft, {karaktar_stats["hälsa"]} hälsa, {karaktar_stats["medvetenhet"]} medvetenhet, {karaktar_stats["försvar"]} försvar ")
 
-funktioner.print_slow(f"Dina stats är {karaktar_stats}")
 playerhp = funktioner.halsa(karaktar_stats["hälsa"])
 dead = False
+xp = 0
+fiendenummer = 0
+lvlup = 0
 
 aventyr = 0
 while aventyr < 10:
@@ -95,6 +99,7 @@ while aventyr < 10:
         funktioner.print_slow("Skriv v eller h")
         continue
     steg = funktioner.steg()
+    
     if steg == STEG_FALLA:
         if funktioner.parera(karaktar_stats["försvar"]) == False:
             falla = funktioner.skada(rand.randint(5, 15), playerhp)
@@ -106,6 +111,7 @@ while aventyr < 10:
                 funktioner.print_slow(f"Du tog {falla_hp_skillnad} skada från en fälla men överlevde med {playerhp}")
         else:
             funktioner.print_slow("Du stötte på en fälla men lyckades ta dig undan")
+    
     elif steg == STEG_FIENDE:
         startattack = funktioner.start_attack(karaktar_stats["medvetenhet"])
         fiende = Entity(listor_namn.enemy_name[rand.randrange(len(listor_namn.enemy_name))], rand.randint(5, 10), 
@@ -123,6 +129,31 @@ while aventyr < 10:
                     funktioner.print_slow(f"Fienden tog {hp_skillnad} skada och har nu {fiende.hälsa} hp kvar")
                     if fiende.hälsa == 0:
                         funktioner.print_slow(f"Du besegrade {fiende.namn}!")
+                        fiendenummer = fiendenummer + 1
+                        xp = funktioner.exp(xp)
+                        lvl = funktioner.level(xp, fiendenummer)
+                        if lvl == True:
+                            funktioner.print_slow("Du gick upp i level och kan lägga till ett poäng till dina stats")
+                            while True:    
+                                try:
+                                    funktioner.print_slow("Tryck [1] för att öka kraft    Tryck [2] för att öka hälsa    Tryck [3] för att öka medvetenhet   Tryck [4] för att öka försvar  ")
+                                    lvlup = int(input(""))
+                                except:
+                                    funktioner.print_slow("Skriv ett tal 1-4")
+                                if lvlup == 1:
+                                    karaktar_stats["kraft"] += 1
+                                elif lvlup == 2:
+                                    karaktar_stats["hälsa"] += 1
+                                elif lvlup == 3:
+                                    karaktar_stats["medvetenhet"] += 1
+                                elif lvlup == 4:
+                                    karaktar_stats["försvar"] += 1
+                                if karaktar_stats["försvar"] > 20:
+                                    karaktar_stats = 20
+                                    funktioner.print_slow("Du har nått max försvar")
+                                    continue
+                                funktioner.print_slow(f"Dina stats är {karaktar_stats["kraft"]} kraft, {karaktar_stats["hälsa"]} hälsa, {karaktar_stats["medvetenhet"]} medvetenhet, {karaktar_stats["försvar"]} försvar")
+                                break                            
                         break
                 else:
                     funktioner.print_slow(f"{fiende.namn} lyckades blockera attacken utan att ta skada")
@@ -165,19 +196,48 @@ while aventyr < 10:
                     funktioner.print_slow(f"Fienden tog {hp_skillnad} skada och har nu {fiende.hälsa} hp kvar")
                     if fiende.hälsa == 0:
                         funktioner.print_slow(f"Du besegrade {fiende.namn}!")
+                        fiendenummer = fiendenummer + 1
+                        xp = funktioner.exp(xp)
+                        lvl = funktioner.level(xp, fiendenummer)
+                        if lvl == True:
+                            funktioner.print_slow("Du gick upp i level och kan lägga till ett poäng till dina stats")
+                            while True:    
+                                try:
+                                    funktioner.print_slow("Tryck [1] för att öka kraft    Tryck [2] för att öka hälsa    Tryck [3] för att öka medvetenhet   Tryck [4] för att öka försvar  ")
+                                    lvlup = int(input(""))
+                                except:
+                                    funktioner.print_slow("Skriv ett tal 1-4")
+                                if lvlup == 1:
+                                    karaktar_stats["kraft"] += 1
+                                elif lvlup == 2:
+                                    karaktar_stats["hälsa"] += 1
+                                elif lvlup == 3:
+                                    karaktar_stats["medvetenhet"] += 1
+                                elif lvlup == 4:
+                                    karaktar_stats["försvar"] += 1
+                                if karaktar_stats["försvar"] > 20:
+                                    karaktar_stats = 20
+                                    funktioner.print_slow("Du har nått max försvar")
+                                    continue
+                                funktioner.print_slow(f"Dina stats är {karaktar_stats["kraft"]} kraft, {karaktar_stats["hälsa"]} hälsa, {karaktar_stats["medvetenhet"]} medvetenhet, {karaktar_stats["försvar"]} försvar")
+                                break
                         break
                 else:
                     funktioner.print_slow(f"{fiende.namn} lyckades blockera attacken utan att ta skada")                
                 print("")            
+    
     if steg == STEG_KISTA:
         item = Item(listor_namn.item_name[rand.randrange(len(listor_namn.item_name))], rand.randint(0, 3), rand.randint(0,3), rand.randint(0,3), rand.randint(0,3))
         listor_namn.item_name.remove(item.namn)
         karaktar_stats["kraft"] += item.kraft
         karaktar_stats["försvar"] += item.försvar
+        if karaktar_stats["försvar"] > 20:
+            karaktar_stats["försvar"] = 20
+            funktioner.print_slow("Du har nått max försvar")
         karaktar_stats["hälsa"] += item.hälsa
         karaktar_stats["medvetenhet"] += item.medvetenhet
         funktioner.print_slow(f"Du fick föremålet {item.namn} som ökade dina stats med [{item.kraft}] kraft, [{item.hälsa}] hälsa,  [{item.medvetenhet}] medvetenhet, [{item.försvar}] försvar")
-        print(karaktar_stats)
+        funktioner.print_slow(f"Dina nya stats är {karaktar_stats["kraft"]} kraft, {karaktar_stats["hälsa"]} hälsa, {karaktar_stats["medvetenhet"]} medvetenhet, {karaktar_stats["försvar"]} försvar")
     if dead == True:
         funktioner.print_slow("Du dog... GAME OVER")
         break
@@ -187,12 +247,15 @@ while aventyr < 10:
     playerhp = playerhp + hpheal_skillnad
     funktioner.print_slow(f"Du healade med {hpheal_skillnad} och har nu {playerhp} kvar")
     aventyr = aventyr + 1
+
 # bossfight
 if dead == False:
+    funktioner.print_slow("Bright City's skyskrapor lyser på horisonten.\nDu är så nära, men ett sista hinder ligger framför dig...")
+    fram = input("Tryck enter för att gå vidare ")
     print("")
     boss = Entity(listor_namn.boss_name[rand.randrange(len(listor_namn.boss_name))], rand.randint(14, 16), 
-                    funktioner.halsa(rand.randint(20, 40)), 12)
-    funktioner.print_slow(f"Du stötte på bossen {boss.namn} med {boss.hälsa} hp")
+                    funktioner.halsa(rand.randint(20, 30)), 12)
+    funktioner.print_slow(f"Du stötte på bossen {boss.namn} med {boss.hälsa} hp!")
     while True:
         if funktioner.parera(karaktar_stats["försvar"]) == False:
             hp_skillnad3 = playerhp
@@ -202,8 +265,8 @@ if dead == False:
                 playerhp = 0
             funktioner.print_slow(f"Du tog {hp_skillnad3} skada och har nu {playerhp} hp kvar")
             if playerhp == 0:
-                dead = True
-                break
+                funktioner.print_slow("Du dog... GAME OVER")
+                break  
         else:
             funktioner.print_slow("Du lyckades blockera attacken utan att ta skada")
         if funktioner.parera(boss.försvar) == False:
@@ -215,6 +278,45 @@ if dead == False:
             funktioner.print_slow(f"Fienden tog {hp_skillnad4} skada och har nu {boss.hälsa} hp kvar")
             if boss.hälsa == 0:
                 funktioner.print_slow(f"Du besegrade {boss.namn}!")
+                funktioner.print_slow("Det sista hindret mellan dig och Bright City har fallit...\nDet har varit en svår resa men är över och du har överleft mestadels levande.\n\n Det enda som återstår är att gå den sista kilometern...\n\n\nTryck på W för att gå den sista kilometern:")
+                sista_kilometern = input("")
+                while True:
+                    if sista_kilometern == "w" or sista_kilometern == "W":
+                        funktioner.print_slow("Det bländande neonljuset blir bara starkare, tills du inte kan se något mer.\nDu har anlänt i Bright City.\n\nTack för att du spelat!")
+                        print("""
+████████████████████████████████████████████████████████████████████████████████████████████████████
+██████▓█████████████████████████▓▓███████████████░░████████▒█████████████████████▓▓▓▓▓▓▓▓▓▓█████▓███
+█████▓▓██████████████████████████████████████████░░█████████████████▓▓▓████████▓▓▓▓░   ░▒▓▓▓▓███▓▓██
+███████████████▒▓███████████████████████████████▓░░▓██████████████████████████▓▓▓░        ▒▓▓▓██████
+███████████████████████▓▓███████████████▓▒████▓▓░  ░▒▓████████▓███████████▓▓█▓▓▓▒          ▒▓▓██████
+██████████▓▓██████████████████████████████████▓▓▓▓▓▓▓▓███████████████████████▓▓▓▒          ▒▓▓██████
+██▓▒▓█████▓▓▓████████████████████▓▓████████▓▓▓▒ ▒▓▓▒░▒▓▓▓████████████████████▓▓▓▓         ░▓▓▓██████
+██████████▓▓▓██████████████████████████████▓▒▓▒░▒▒▒▒ ▒▓▒▓▓████████▓▓██████████▓▓▓▓▒      ▒▓▓▓███████
+████████▓▒▓▓▓▒▓█████████████▓██████████████▓░ ▒░    ░▒ ░▓▓████████▓▓███████▓███▓▓▓▓▓▓▓▓▓▓▓▓▓███▓████
+████████▒    ░▓█████▓██████▓▓▓██████████▓▓▓▓▒▒        ▒▒▒▓▓▓██████▓▓▓▓█████████████▓▓▓▓▓███████▓▓███
+████▓▓▒▒▒▒▓▓▓▓▓████████████▓▓▓████████▓▓▓▒░░░░░░░░░░░░░░░░░▓▓▓██▓▓▓▒▒▓▓███████████████████▓▓███▓▓▓██
+███▓▓▓▒      ░▓▓▓▓███████▓▓▒▒▒▓██████▓▒▓▓▒░        ░░  ░  ▒▓▓▒▓█▓▓▒▒▒▒▓▓█████████▓▒██████▓▓▓██▓▓▓▓▓▓
+▓▓▓▓▓▓▒           ░▓████▓▓▓▓▓▓▓██████▓ ▓▓▒▒          ░ ░░░▒▓▓ ▓▓▓▓▒░▒▒▓▓█████████████████▓▓▓█▓▓     
+    ▓▓▒            ▓▓██▓▓▒░░░▒▓█████▓▓ ▓▓▓▓▒▒░       ░ ░▒▒▓▓▓ ▓▓▓▓▒░░▒▓▓█████▓▓▓▓▓▓▓▒▓██▓▓▓▓▓▓▓     
+░░░░▒▓▒            ▓▓▓▓▓▓▒  ░▒▓███▓▓▓▓ ▒▓▓▓▓▒░ ▒  ░░▒░░▒▓▓▓▓▓ ▓▓▓▓░  ░▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▓█▓░  ▒▓▓░░░░░
+▒▒▒▒▓▓▒            ▓▓▓▓▓▓▒░░░▒▓██▓▓▒▓▓ ▒▓ ░▓▒▒░░░░░░▒░░▒▒▒ ▒▓ ▓▓▓▓▒▒▒▒▒▒▓▓▓▓▒      ░▒▒▓█▓   ░▓▓▒▒▒▒▒
+▓▓▓▓▓▓▒      ░░    ▓▓▓▓▓▓▒   ▒▓▓▓▓▓▒▓▓▓▓▓ ░▓▓▓▒ ░     ▒▓▓▓ ▒▓▓▓▓▓▓▒▒▒▒▒▒▓▓▓▓▒ ░░░░▒▒▒▒▓▓▓   ░▓▓▓▓▓▓▓
+▓▒▒▓▓▓▓▒▒▒░        ▓▒▒▒▓▓▒░░░▒▓▓▓▓▓▒▓▓▓▓▓ ░▓▓▓▒░▒░░   ▒▓▓▒ ▒▓▓▓▓▓▓▒░░░▒▒▓▓▓▓        ░▒▓▓▓   ░▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▓░░▒▒▒▒▒▒▓▒▒▒▓▓▒   ▒▓▓▓▒▒▒▒▒▓▓▓ ░▒▓▓▒▒ ░▓ ░▒▒▓▓▒ ▒▓▓▓▓▓▓▒░░░░▒▓▓▓▓▒▒▒▒▒▒▒▒▒▒▓▓▒░ ░▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▒▒▒▓▓▒▒░░░░░░▓▒▒▒▓▓▒░░░▒▓▓▓░░░░▒▓▓▓ ░▓▓▒▒░ ░▒  ▒▒▓▓▒ ▒▓▓▒ ░▒░   ░▒▓▓▓▓▒░░▒ ▒ ░▒▒▓▓▒▒▒▒▒▒░▒░▒░░
+   ▓░   ░▓▓▒▒▒▒▒▒▓▓▓▒▒▒▓▓▒░░░▒▓▓▓▒░░░▒▓▓▓ ░▒▓▒▒░ ░▒  ▒▒▓▓▒ ▒▓▒▒  ▓░    ▒▓▓▓▓▒▒     ▒▒▒▓▓▒░░▒▒▒▒░░░░░
+▒▒▒▓▓▒▒▒▒▓▓▒▒▒▒▒▓▓▓▓▓▒▒▓▓▓▒▒▒▒▓▓▓▒▒▒▒▒▓▒▒ ░▒▓▒▒░ ░▒  ▒▒▒▓▒ ▒▒▒▓▒▓▓▒▒▓▒▒▒▒▒▓▓▒░░   ░░░▒▓▓▒  ▒▓▓▓▒▒▒▒▒
+▒▒▒▓▒░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒▓░░▒▒▓▓▒ ▒▒▓▒▒▓▓▒▒▓▒▒▒▒▒▓▓▓▒▒▒▒▒▒▒▒▓▓▓▓▒▒▓▓▒▒░    
+░░▒▓▒░  ░▓▒ ░▓▓░ ░▓▓▒▒▒▓▓▒░░░▒▓▓▓▓▒▒▒▒▓▓▓░▒▓▓▓▓▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒
+▓▓▓▓▓▓▓▓▓▓▓▒▓▓▓▒▒▒▓▓▒▒▒▓▓▒░░░▒▓▓▓▓▒▒▒▒▒▓▓ ░▓▓▒▒░ ░▓  ▒▒▓▓▓ ▒▓▒▒▒▓▓▒▒▒▒▒▓▓▓▓▓▒░░░░░░░░▓▓▒░  ▒▓▓▒     
+▓▓▓▓▓▓▓▓▓▓▓▒▒▓▓▒▒▒▓▓▒▒▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▓ ░▓▓▒▒░ ░▓  ▒▒▓▓▒ ▒▒▒▒▒▓▓▒▒▒▒▒▒▓▓▓▓▒▒▒▒▒▒▒▒▒▓▓▒░  ▒▓▓▒     
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▒░░░░   ░░░░▒▒▓▓▒▒▒▓▒▒░░░▒▒▓▓▒░░░▒▓▓▓▒▒▓▓▒▒▒░░░░░▒▒▓▓▓▒▒▓▒▒▒▓▓▒░░░▒▒▓▓▒▒░░░░░░░░░▒▒▒▒░░▒▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▒▒░   ░▒▒▓▓▓▓▓▓▓▓▓▓▒░░░▒▓▓▓▓▒▒▒▓▓▓▓▒▓▓▓▓▒░    ░▒▓▓▓▓▒▓▓▓▓▓▓▓▓▒▒▒▒▓▓▓▓▓▓▒░░░░░▒▒▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▒▒▒░░▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▒▓▓▓▓▓▒░░░░▒▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓""")
+                        break
+                    else:
+                        print("W eller w endast.")
                 break
         else:
             funktioner.print_slow(f"{boss.namn} lyckades blockera attacken utan att ta skada")
