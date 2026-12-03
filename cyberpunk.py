@@ -58,7 +58,7 @@ class Item:
         self.hälsa = hälsa
         self.medvetenhet = medvetenhet
 
-
+uppgradering = 0
 poang = 5
 while poang > 0:
     funktioner.print_slow(f"Du har {poang} poäng att dela ut till dina stats.")
@@ -68,6 +68,7 @@ while poang > 0:
         uppgradering = int(input(""))
     except:
         funktioner.print_slow("Skriv ett tal 1-4")
+        poang = poang + 1
     if uppgradering == 1:
         karaktar_stats["kraft"] += 1
     elif uppgradering == 2:
@@ -108,7 +109,7 @@ while aventyr < 10:
     elif steg == STEG_FIENDE:
         startattack = funktioner.start_attack(karaktar_stats["medvetenhet"])
         fiende = Entity(listor_namn.enemy_name[rand.randrange(len(listor_namn.enemy_name))], rand.randint(5, 10), 
-                        funktioner.halsa(rand.randint(5, 12)), 5)
+                        funktioner.halsa(rand.randint(aventyr+2, 12)), 5)
         funktioner.print_slow(f"Du stötte på fienden {fiende.namn} med {fiende.hälsa} hp")
         if startattack == True:
             funktioner.print_slow("Du börjar striden!")
@@ -169,20 +170,52 @@ while aventyr < 10:
                     funktioner.print_slow(f"{fiende.namn} lyckades blockera attacken utan att ta skada")                
                 print("")            
     if steg == STEG_KISTA:
-        item = Item(listor_namn.item_name[rand.randrange(len(listor_namn.item_name))], rand.randint(0, 4), rand.randint(0,4), rand.randint(0,4), rand.randint(0,4))
+        item = Item(listor_namn.item_name[rand.randrange(len(listor_namn.item_name))], rand.randint(0, 3), rand.randint(0,3), rand.randint(0,3), rand.randint(0,3))
         listor_namn.item_name.remove(item.namn)
         karaktar_stats["kraft"] += item.kraft
         karaktar_stats["försvar"] += item.försvar
         karaktar_stats["hälsa"] += item.hälsa
         karaktar_stats["medvetenhet"] += item.medvetenhet
-        funktioner.print_slow(f"Du fick föremålet {item.namn} som ökade dina stats med [{item.kraft}] kraft, [{item.hälsa}] hälsa,  [{item.försvar}] försvar, [{item.medvetenhet}] medvetehet")
+        funktioner.print_slow(f"Du fick föremålet {item.namn} som ökade dina stats med [{item.kraft}] kraft, [{item.hälsa}] hälsa,  [{item.medvetenhet}] medvetenhet, [{item.försvar}] försvar")
         print(karaktar_stats)
     if dead == True:
         funktioner.print_slow("Du dog... GAME OVER")
         break
     hp = funktioner.halsa(karaktar_stats["hälsa"])
     hp = hp - playerhp
-    hpheal_skillnad =  + rand.randint(0, hp)
+    hpheal_skillnad =  rand.randint(0, hp)
     playerhp = playerhp + hpheal_skillnad
-    funktioner.print_slow(f"Du healade med {hpheal_skillnad}")
+    funktioner.print_slow(f"Du healade med {hpheal_skillnad} och har nu {playerhp} kvar")
     aventyr = aventyr + 1
+# bossfight
+if dead == False:
+    print("")
+    boss = Entity(listor_namn.boss_name[rand.randrange(len(listor_namn.boss_name))], rand.randint(14, 16), 
+                    funktioner.halsa(rand.randint(20, 40)), 12)
+    funktioner.print_slow(f"Du stötte på bossen {boss.namn} med {boss.hälsa} hp")
+    while True:
+        if funktioner.parera(karaktar_stats["försvar"]) == False:
+            hp_skillnad3 = playerhp
+            playerhp = funktioner.skada(boss.kraft, playerhp)
+            hp_skillnad3 = hp_skillnad3 - playerhp
+            if playerhp < 0:
+                playerhp = 0
+            funktioner.print_slow(f"Du tog {hp_skillnad3} skada och har nu {playerhp} hp kvar")
+            if playerhp == 0:
+                dead = True
+                break
+        else:
+            funktioner.print_slow("Du lyckades blockera attacken utan att ta skada")
+        if funktioner.parera(boss.försvar) == False:
+            hp_skillnad4 = boss.hälsa
+            boss.hälsa = funktioner.skada(karaktar_stats["kraft"], boss.hälsa)
+            hp_skillnad4 = hp_skillnad4 - boss.hälsa
+            if boss.hälsa < 0:
+                boss.hälsa = 0
+            funktioner.print_slow(f"Fienden tog {hp_skillnad4} skada och har nu {boss.hälsa} hp kvar")
+            if boss.hälsa == 0:
+                funktioner.print_slow(f"Du besegrade {boss.namn}!")
+                break
+        else:
+            funktioner.print_slow(f"{boss.namn} lyckades blockera attacken utan att ta skada")
+        print("")
