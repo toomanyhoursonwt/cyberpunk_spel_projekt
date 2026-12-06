@@ -8,7 +8,7 @@ STEG_FALLA = 1
 STEG_FIENDE = 2
 STEG_KISTA = 3
 
-print("""
+print(r"""
  /$$$$$$$$                  /$$                          
 |__  $$__/                 | $$                          
    | $$  /$$$$$$   /$$$$$$$| $$$$$$$  /$$$$$$$   /$$$$$$ 
@@ -116,6 +116,7 @@ while aventyr < 10:
         startattack = funktioner.start_attack(karaktar_stats["medvetenhet"])
         fiende = Entity(listor_namn.enemy_name[rand.randrange(len(listor_namn.enemy_name))], rand.randint(5, 10), 
                         funktioner.halsa(rand.randint(aventyr+2, 12)), 5)
+        listor_namn.enemy_name.remove(fiende.namn)
         funktioner.print_slow(f"Du stötte på fienden {fiende.namn} med {fiende.hälsa} hp")
         if startattack == True:
             funktioner.print_slow("Du börjar striden!")
@@ -153,6 +154,7 @@ while aventyr < 10:
                                     funktioner.print_slow("Du har nått max försvar")
                                     continue
                                 funktioner.print_slow(f"Dina stats är {karaktar_stats["kraft"]} kraft, {karaktar_stats["hälsa"]} hälsa, {karaktar_stats["medvetenhet"]} medvetenhet, {karaktar_stats["försvar"]} försvar")
+                                xp = 0
                                 break                            
                         break
                 else:
@@ -220,6 +222,7 @@ while aventyr < 10:
                                     funktioner.print_slow("Du har nått max försvar")
                                     continue
                                 funktioner.print_slow(f"Dina stats är {karaktar_stats["kraft"]} kraft, {karaktar_stats["hälsa"]} hälsa, {karaktar_stats["medvetenhet"]} medvetenhet, {karaktar_stats["försvar"]} försvar")
+                                xp = 0
                                 break
                         break
                 else:
@@ -278,12 +281,12 @@ if dead == False:
             funktioner.print_slow(f"Fienden tog {hp_skillnad4} skada och har nu {boss.hälsa} hp kvar")
             if boss.hälsa == 0:
                 funktioner.print_slow(f"Du besegrade {boss.namn}!")
-                funktioner.print_slow("Det sista hindret mellan dig och Bright City har fallit...\nDet har varit en svår resa men är över och du har överleft mestadels levande.\n\n Det enda som återstår är att gå den sista kilometern...\n\n\nTryck på W för att gå den sista kilometern:")
-                sista_kilometern = input("")
+                funktioner.print_slow("Det sista hindret mellan dig och Bright City har fallit...\nDet har varit en svår resa men är över och du har överlevt mestadels levande.\n\n Det enda som återstår är att gå den sista kilometern...\n\n\nTryck på W för att gå den sista kilometern:")
                 while True:
+                    sista_kilometern = input("")
                     if sista_kilometern == "w" or sista_kilometern == "W":
-                        funktioner.print_slow("Det bländande neonljuset blir bara starkare, tills du inte kan se något mer.\nDu har anlänt i Bright City.\n\nTack för att du spelat!")
-                        print("""
+                        funktioner.print_slow("Det bländande neonljuset blir bara starkare, tills du inte kan se något mer.\nDu har anlänt i Bright City.")
+                        funktioner.print_slow(r"""
 ████████████████████████████████████████████████████████████████████████████████████████████████████
 ██████▓█████████████████████████▓▓███████████████░░████████▒█████████████████████▓▓▓▓▓▓▓▓▓▓█████▓███
 █████▓▓██████████████████████████████████████████░░█████████████████▓▓▓████████▓▓▓▓░   ░▒▓▓▓▓███▓▓██
@@ -321,3 +324,4 @@ if dead == False:
         else:
             funktioner.print_slow(f"{boss.namn} lyckades blockera attacken utan att ta skada")
         print("")
+funktioner.print_slow("Tack för att du spelat spelet!")
