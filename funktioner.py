@@ -1,20 +1,20 @@
 import random as rand
 import time
-def skada(kraft, hälsa):
+def skada(kraft, halsa):
     kraft = kraft * 1.5
     kraft = kraft + rand.randint(-5, 5)
-    hälsa = hälsa - kraft
-    return int(hälsa)
+    halsa = halsa - kraft
+    return int(halsa)
 
-def parera(försvar):
-    försvar = försvar/25
-    if försvar > rand.uniform(0.0, 1.0):
+def parera(forsvar):
+    forsvar = forsvar/25
+    if forsvar > rand.uniform(0.0, 1.0):
         return True
     else:
         return False
 
-def halsa(hälsa):
-    hp = hälsa * 10
+def halsa(halsa):
+    hp = halsa * 10
     return hp
     
 def steg():
